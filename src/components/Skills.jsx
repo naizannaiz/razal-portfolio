@@ -102,7 +102,7 @@ const Skills = () => {
 
             <style>{`
         @media (max-width: 992px) {
-          .skills-grid { grid_template_columns: 1fr !important; gap: 3rem !important; }
+          .skills-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
         }
       `}</style>
         </section>
