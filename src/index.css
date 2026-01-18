@@ -85,7 +85,15 @@ section {
 
 @media (max-width: 768px) {
   section {
-    padding: 4rem 0;
+    padding: 5rem 0;
+  }
+
+  h2 {
+    font-size: 2.2rem !important;
+  }
+
+  .container {
+    padding: 0 1.5rem;
   }
 }
 

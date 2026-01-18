@@ -64,10 +64,10 @@ const Experience = () => {
                     </p>
                 </motion.div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
                     {/* Experience Column */}
-                    <div>
-                        <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '2rem', fontSize: '1.5rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.5rem', fontSize: '1.3rem' }}>
                             <Briefcase size={24} color="var(--accent-primary)" /> Academic Experience
                         </h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -93,8 +93,8 @@ const Experience = () => {
                     </div>
 
                     {/* Education Column */}
-                    <div>
-                        <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '2rem', fontSize: '1.5rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.5rem', fontSize: '1.3rem' }}>
                             <GraduationCap size={24} color="var(--accent-secondary)" /> Education
                         </h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>

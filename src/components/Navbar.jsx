@@ -23,6 +23,20 @@ const Navbar = () => {
     { name: 'Contact', href: '#contact' },
   ];
 
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+    if (!isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    document.body.style.overflow = 'unset';
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'py-4 glass' : 'py-6 bg-transparent'
@@ -30,7 +44,7 @@ const Navbar = () => {
       style={{
         margin: isScrolled ? '1rem' : '0',
         borderRadius: isScrolled ? '16px' : '0',
-        padding: isScrolled ? '1rem 2rem' : '1.5rem 2rem'
+        padding: isScrolled ? '1rem' : '1.5rem 0'
       }}
     >
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -40,7 +54,9 @@ const Navbar = () => {
           className="logo"
           style={{ fontSize: '1.5rem', fontWeight: '800', fontFamily: 'var(--font-heading)' }}
         >
-          <span className="text-gradient">RAZAL</span>
+          <a href="#home" onClick={closeMobileMenu}>
+            <span className="text-gradient">RAZAL</span>
+          </a>
         </motion.div>
 
         {/* Desktop Menu */}
@@ -67,16 +83,81 @@ const Navbar = () => {
 
         {/* Mobile Menu Toggle */}
         <div className="mobile-toggle" style={{ display: 'none' }}>
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer' }}>
+          <button
+            onClick={toggleMobileMenu}
+            style={{
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid var(--border-color)',
+              color: 'white',
+              cursor: 'pointer',
+              padding: '0.6rem',
+              borderRadius: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            style={{
+              position: 'fixed',
+              top: '80px',
+              left: '1rem',
+              right: '1rem',
+              background: 'rgba(10, 10, 10, 0.95)',
+              backdropFilter: 'blur(20px)',
+              padding: '2rem',
+              borderRadius: '24px',
+              border: '1px solid var(--border-color)',
+              zIndex: 100,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.5rem'
+            }}
+          >
+            {navLinks.map((link, index) => (
+              <motion.a
+                key={link.name}
+                href={link.href}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
+                onClick={closeMobileMenu}
+                style={{
+                  fontSize: '1.5rem',
+                  fontWeight: '600',
+                  color: 'var(--text-primary)',
+                  padding: '0.5rem 0',
+                  borderBottom: '1px solid rgba(255,255,255,0.05)'
+                }}
+              >
+                {link.name}
+              </motion.a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <style>{`
         @media (max-width: 768px) {
           .desktop-menu { display: none !important; }
           .mobile-toggle { display: block !important; }
+          nav {
+            margin: 0.5rem !important;
+            padding: 0.8rem 1rem !important;
+            border-radius: 12px !important;
+          }
         }
       `}</style>
     </nav>

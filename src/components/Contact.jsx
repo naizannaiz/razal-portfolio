@@ -6,7 +6,7 @@ const Contact = () => {
     return (
         <section id="contact" style={{ paddingBottom: '4rem' }}>
             <div className="container">
-                <div className="glass" style={{ padding: '4rem', overflow: 'hidden', position: 'relative' }}>
+                <div className="glass contact-card" style={{ padding: '4rem', overflow: 'hidden', position: 'relative' }}>
                     <div style={{ position: 'relative', zIndex: '1' }}>
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
@@ -16,11 +16,11 @@ const Contact = () => {
                         >
                             Let's <span className="text-gradient">Connect</span>
                         </motion.h2>
-                        <p style={{ color: 'var(--text-secondary)', textAlign: 'center', maxWidth: '600px', margin: '0 auto 4rem' }}>
+                        <p style={{ color: 'var(--text-secondary)', textAlign: 'center', maxWidth: '600px', margin: '0 auto 3rem' }}>
                             Interested in collaboration or just want to say hi? My inbox is always open.
                         </p>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                                     <div className="glass" style={{ padding: '1rem', borderRadius: '12px', background: 'var(--bg-secondary)' }}>
@@ -109,6 +109,12 @@ const Contact = () => {
                         zIndex: '0'
                     }} />
                 </div>
+
+                <style>{`
+          @media (max-width: 768px) {
+            .contact-card { padding: 2rem 1.5rem !important; }
+          }
+        `}</style>
 
                 <div style={{ marginTop: '6rem', textAlign: 'center', borderTop: '1px solid var(--border-color)', paddingTop: '3rem' }}>
                     <div style={{ fontSize: '1.2rem', fontWeight: '800', marginBottom: '1rem' }} className="text-gradient">RAZAL</div>
